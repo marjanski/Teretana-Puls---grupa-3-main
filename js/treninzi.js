@@ -28,6 +28,7 @@ function prikaziTreninge(niz) {
 
 prikaziTreninge(treninzi)
 
+//filtracija po kategoriji
 const dugmad = document.querySelectorAll("#filter button")
 
 //console.log(dugmad)
@@ -52,3 +53,20 @@ dugmad.forEach((dugme) => {
     }
   })
 })
+
+//pretraga po kategoriji
+
+const pretraga=document.querySelector("#pretraga")
+
+pretraga.addEventListener("input", () => {
+  const tekst = pretraga.value.toLowerCase();
+
+  const pronadjeni=treninzi.filter(
+    (t)=>t.naziv.toLowerCase().includes(tekst) ||
+    t.trener.toLowerCase().includes(tekst)
+  )
+  prikaziTreninge(pronadjeni)
+})
+
+
+
